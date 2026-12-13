@@ -86,6 +86,7 @@ p {
 .app-header {
   background: var(--surface);
   border-bottom: 1px solid var(--border);
+  box-shadow: 0 1px 2px rgba(25, 29, 36, 0.03);
   position: sticky;
   top: 0;
   z-index: 20;
@@ -94,7 +95,7 @@ p {
 .app-header__inner {
   max-width: 1320px;
   margin: 0 auto;
-  padding: 12px 24px;
+  padding: 13px 24px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -105,7 +106,9 @@ p {
 .brand-lockup {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 3px;
+  padding-left: 11px;
+  border-left: 3px solid var(--accent);
 }
 
 .brand-lockup__company {
@@ -384,8 +387,13 @@ p {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
-  padding: 20px;
+  padding: 22px;
   box-shadow: var(--shadow-sm);
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.editor-section:focus-within {
+  border-color: var(--border-strong);
 }
 
 .editor-section__header {
@@ -393,7 +401,9 @@ p {
   align-items: flex-start;
   justify-content: space-between;
   gap: 12px;
-  margin-bottom: 16px;
+  margin-bottom: 18px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--bg-main);
 }
 
 .editor-section__title-group {
@@ -574,11 +584,14 @@ p {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
-  transition: border-color 140ms ease;
+  transition: border-color 140ms ease, box-shadow 140ms ease,
+    background-color 140ms ease;
 }
 
 .item-card:hover {
   border-color: var(--border-strong);
+  background: var(--surface-subtle);
+  box-shadow: var(--shadow-sm);
 }
 
 .item-card__main {
@@ -790,11 +803,11 @@ p {
   flex-direction: column;
   justify-content: center;
   align-items: flex-start;
-  padding: 11px 16px;
-  min-width: 148px;
+  padding: 12px 16px 12px 18px;
+  min-width: 152px;
   background: var(--accent-soft);
-  border: 1px solid rgba(230, 91, 63, 0.25);
-  border-left: 4px solid var(--accent);
+  border: 1px solid rgba(230, 91, 63, 0.22);
+  box-shadow: inset 3px 0 0 var(--accent);
   border-radius: var(--radius-sm);
 }
 
@@ -874,9 +887,13 @@ p {
 }
 
 .doc-table tbody td {
-  padding: 10px 12px;
+  padding: 11px 12px;
   border-bottom: 1px solid var(--border);
   vertical-align: top;
+}
+
+.doc-table tbody tr:nth-child(even) {
+  background: rgba(250, 249, 246, 0.55);
 }
 
 .doc-table tbody tr:last-child td {
