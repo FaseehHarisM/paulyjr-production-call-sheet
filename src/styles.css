@@ -103,12 +103,25 @@ p {
   flex-wrap: wrap;
 }
 
+.brand-identity {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.brand-logo {
+  width: 38px;
+  height: 38px;
+  border-radius: 7px;
+  object-fit: cover;
+  border: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
 .brand-lockup {
   display: flex;
   flex-direction: column;
-  gap: 3px;
-  padding-left: 11px;
-  border-left: 3px solid var(--accent);
+  gap: 2px;
 }
 
 .brand-lockup__company {
@@ -729,13 +742,28 @@ p {
 
 .doc-header__brand {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
   gap: 12px;
   flex-wrap: wrap;
   padding-bottom: 14px;
   border-bottom: 1px solid var(--border);
   margin-bottom: 16px;
+}
+
+.doc-header__brand-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.doc-header__logo {
+  width: 34px;
+  height: 34px;
+  border-radius: 6px;
+  object-fit: cover;
+  border: 1px solid var(--border);
+  flex-shrink: 0;
 }
 
 .doc-header__company {
@@ -1358,10 +1386,14 @@ p {
     background: #ffffff;
   }
 
-  .general-call-box {
-    background: #fff0eb !important;
+  .general-call-box,
+  .doc-header__logo {
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
+  }
+
+  .general-call-box {
+    background: #fff0eb !important;
   }
 
   .doc-table thead {

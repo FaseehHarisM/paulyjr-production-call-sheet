@@ -33,9 +33,18 @@ export function Header({
   return (
     <header className="app-header no-print">
       <div className="app-header__inner">
-        <div className="brand-lockup">
-          <div className="brand-lockup__company">PAULY JR. PICTURES</div>
-          <div className="brand-lockup__product">PRODUCTION CALL SHEET</div>
+        <div className="brand-identity">
+          <img
+            src="/pauly-jr-logo.png"
+            alt="Pauly Jr. Pictures logo"
+            className="brand-logo"
+            width={38}
+            height={38}
+          />
+          <div className="brand-lockup">
+            <div className="brand-lockup__company">PAULY JR. PICTURES</div>
+            <div className="brand-lockup__product">PRODUCTION CALL SHEET</div>
+          </div>
         </div>
 
         {mode === 'editor' ? (

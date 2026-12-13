@@ -27,7 +27,16 @@ export function CallSheet({
     >
       <header className="doc-header">
         <div className="doc-header__brand">
-          <div className="doc-header__company">PAULY JR. PICTURES</div>
+          <div className="doc-header__brand-left">
+            <img
+              src="/pauly-jr-logo.png"
+              alt="Pauly Jr. Pictures logo"
+              className="doc-header__logo"
+              width={34}
+              height={34}
+            />
+            <div className="doc-header__company">PAULY JR. PICTURES</div>
+          </div>
           <div className="doc-header__type">PRODUCTION CALL SHEET</div>
         </div>
 
