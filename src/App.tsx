@@ -108,8 +108,14 @@ function EditorWorkspace() {
       <main className="editor-page">
         <div className="page-intro no-print">
           <div className="page-intro__copy">
-            <div className="page-intro__title-row">
-              <h1 className="page-intro__title">Daily Call Sheet</h1>
+            <h1 className="page-intro__title">Daily Call Sheet</h1>
+            <div className="page-intro__meta">
+              <p className="page-intro__tagline">
+                Everything for your shoot day, in one place.
+              </p>
+              <span className="page-intro__dot" aria-hidden="true">
+                ·
+              </span>
               <span
                 className={`save-status ${
                   storageAvailable
@@ -130,25 +136,10 @@ function EditorWorkspace() {
                 </span>
               </span>
             </div>
-            <p className="page-intro__tagline">
-              Everything for your shoot day, in one place.
-            </p>
           </div>
 
           <div className="page-intro__controls">
-            {!hasContent ? (
-              <button
-                type="button"
-                className="btn btn--ghost btn--sm"
-                onClick={() => {
-                  loadExample();
-                  showToast('Example call sheet loaded.');
-                }}
-              >
-                <Sparkles size={14} aria-hidden="true" />
-                <span>Load Example</span>
-              </button>
-            ) : (
+            {hasContent ? (
               <button
                 type="button"
                 className="btn btn--ghost btn--sm"
@@ -157,7 +148,7 @@ function EditorWorkspace() {
                 <RotateCcw size={14} aria-hidden="true" />
                 <span>Clear</span>
               </button>
-            )}
+            ) : null}
 
             <div
               className="mobile-view-switch"
@@ -198,6 +189,25 @@ function EditorWorkspace() {
               mobileView === 'edit' ? 'is-visible-mobile' : 'is-hidden-mobile'
             }`}
           >
+            {!hasContent ? (
+              <div className="starter-banner">
+                <p className="starter-banner__text">
+                  Enter your shoot details below, or preview a sample shoot day.
+                </p>
+                <button
+                  type="button"
+                  className="btn btn--secondary btn--sm"
+                  onClick={() => {
+                    loadExample();
+                    showToast('Example call sheet loaded.');
+                  }}
+                >
+                  <Sparkles size={14} aria-hidden="true" />
+                  <span>Load Example</span>
+                </button>
+              </div>
+            ) : null}
+
             <ShootDetailsForm
               shootDate={callSheet.shootDate}
               location={callSheet.location}

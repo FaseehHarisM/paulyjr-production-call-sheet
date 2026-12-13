@@ -309,10 +309,11 @@ p {
   flex-wrap: wrap;
 }
 
-.page-intro__title-row {
+.page-intro__meta {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 8px;
+  margin-top: 4px;
   flex-wrap: wrap;
 }
 
@@ -325,9 +326,14 @@ p {
 }
 
 .page-intro__tagline {
-  margin-top: 4px;
   font-size: 14px;
   color: var(--text-secondary);
+}
+
+.page-intro__dot {
+  color: var(--border-strong);
+  font-size: 14px;
+  line-height: 1;
 }
 
 .page-intro__controls {
@@ -401,6 +407,23 @@ p {
   flex-direction: column;
   gap: 20px;
   min-width: 0;
+}
+
+.starter-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  background: var(--surface);
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-md);
+  flex-wrap: wrap;
+}
+
+.starter-banner__text {
+  font-size: 13px;
+  color: var(--text-secondary);
 }
 
 .workspace-grid__preview {
