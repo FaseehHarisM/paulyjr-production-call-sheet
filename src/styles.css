@@ -305,7 +305,14 @@ p {
   align-items: flex-end;
   justify-content: space-between;
   gap: 16px;
-  margin-bottom: 20px;
+  margin-bottom: 22px;
+  flex-wrap: wrap;
+}
+
+.page-intro__title-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
   flex-wrap: wrap;
 }
 
@@ -320,6 +327,30 @@ p {
 .page-intro__tagline {
   margin-top: 4px;
   font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.page-intro__controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.save-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.save-status--saved svg {
+  color: var(--success);
+}
+
+.save-status--memory {
   color: var(--text-secondary);
 }
 
@@ -503,14 +534,15 @@ p {
 
 .input {
   width: 100%;
-  min-height: 38px;
-  padding: 8px 11px;
-  background: var(--surface);
+  min-height: 39px;
+  padding: 8px 12px;
+  background: var(--surface-subtle);
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
   font-size: 14px;
   color: var(--text-primary);
-  transition: border-color 140ms ease, box-shadow 140ms ease;
+  transition: border-color 140ms ease, box-shadow 140ms ease,
+    background-color 140ms ease;
 }
 
 .input::placeholder {
@@ -519,10 +551,12 @@ p {
 
 .input:hover {
   border-color: var(--border-strong);
+  background: var(--surface);
 }
 
 .input:focus {
   outline: none;
+  background: var(--surface);
   border-color: var(--accent);
   box-shadow: 0 0 0 3px var(--accent-soft);
 }

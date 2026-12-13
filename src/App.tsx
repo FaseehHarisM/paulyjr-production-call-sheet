@@ -1,5 +1,12 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { AlertTriangle, Eye, PencilLine } from 'lucide-react';
+import {
+  AlertTriangle,
+  Check,
+  Eye,
+  PencilLine,
+  RotateCcw,
+  Sparkles,
+} from 'lucide-react';
 import { CallSheet } from './components/CallSheet';
 import { CastSection } from './components/CastSection';
 import { ConfirmDialog } from './components/ConfirmDialog';
@@ -94,31 +101,69 @@ function EditorWorkspace() {
     <div className="app-shell">
       <Header
         mode="editor"
-        storageAvailable={storageAvailable}
-        hasContent={hasContent}
         onShare={() => setShareDialogOpen(true)}
         onPrint={handlePrint}
-        onLoadExample={() => {
-          loadExample();
-          showToast('Example call sheet loaded.');
-        }}
-        onRequestClear={() => setClearDialogOpen(true)}
       />
 
       <main className="editor-page">
         <div className="page-intro no-print">
           <div className="page-intro__copy">
-            <h1 className="page-intro__title">Daily Call Sheet</h1>
+            <div className="page-intro__title-row">
+              <h1 className="page-intro__title">Daily Call Sheet</h1>
+              <span
+                className={`save-status ${
+                  storageAvailable
+                    ? 'save-status--saved'
+                    : 'save-status--memory'
+                }`}
+                title={
+                  storageAvailable
+                    ? 'Changes are automatically stored in this browser'
+                    : 'Browser storage is unavailable; changes remain in memory for this session'
+                }
+              >
+                <Check size={12} aria-hidden="true" />
+                <span>
+                  {storageAvailable
+                    ? 'Saved on this device'
+                    : 'Session only'}
+                </span>
+              </span>
+            </div>
             <p className="page-intro__tagline">
               Everything for your shoot day, in one place.
             </p>
           </div>
 
-          <div
-            className="mobile-view-switch"
-            role="tablist"
-            aria-label="Workspace view"
-          >
+          <div className="page-intro__controls">
+            {!hasContent ? (
+              <button
+                type="button"
+                className="btn btn--ghost btn--sm"
+                onClick={() => {
+                  loadExample();
+                  showToast('Example call sheet loaded.');
+                }}
+              >
+                <Sparkles size={14} aria-hidden="true" />
+                <span>Load Example</span>
+              </button>
+            ) : (
+              <button
+                type="button"
+                className="btn btn--ghost btn--sm"
+                onClick={() => setClearDialogOpen(true)}
+              >
+                <RotateCcw size={14} aria-hidden="true" />
+                <span>Clear</span>
+              </button>
+            )}
+
+            <div
+              className="mobile-view-switch"
+              role="tablist"
+              aria-label="Workspace view"
+            >
             <button
               type="button"
               role="tab"
@@ -145,6 +190,7 @@ function EditorWorkspace() {
             </button>
           </div>
         </div>
+      </div>
 
         <div className="workspace-grid">
           <div

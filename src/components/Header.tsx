@@ -1,33 +1,18 @@
-import {
-  Check,
-  Printer,
-  RotateCcw,
-  Share2,
-  Sparkles,
-  SquarePen,
-} from 'lucide-react';
+import { Printer, Share2, SquarePen } from 'lucide-react';
 
 type HeaderProps = {
   mode: 'editor' | 'public';
-  storageAvailable?: boolean;
-  hasContent?: boolean;
   showPublicPrint?: boolean;
   onShare?: () => void;
   onPrint: () => void;
-  onLoadExample?: () => void;
-  onRequestClear?: () => void;
   onOpenEditor?: () => void;
 };
 
 export function Header({
   mode,
-  storageAvailable = true,
-  hasContent = false,
   showPublicPrint = true,
   onShare,
   onPrint,
-  onLoadExample,
-  onRequestClear,
   onOpenEditor,
 }: HeaderProps) {
   return (
@@ -49,47 +34,7 @@ export function Header({
 
         {mode === 'editor' ? (
           <div className="app-header__actions">
-            <span
-              className={`save-indicator ${
-                storageAvailable
-                  ? 'save-indicator--saved'
-                  : 'save-indicator--memory'
-              }`}
-              title={
-                storageAvailable
-                  ? 'Changes are automatically stored in this browser'
-                  : 'Browser storage is unavailable; changes remain in memory for this session'
-              }
-            >
-              <Check size={13} aria-hidden="true" />
-              <span>
-                {storageAvailable
-                  ? 'Saved on this device'
-                  : 'Session only (storage unavailable)'}
-              </span>
-            </span>
-
             <div className="app-header__buttons">
-              <button
-                type="button"
-                className="btn btn--ghost btn--sm"
-                onClick={onLoadExample}
-              >
-                <Sparkles size={15} aria-hidden="true" />
-                <span>Load Example</span>
-              </button>
-
-              {hasContent ? (
-                <button
-                  type="button"
-                  className="btn btn--ghost btn--sm"
-                  onClick={onRequestClear}
-                >
-                  <RotateCcw size={15} aria-hidden="true" />
-                  <span>Clear</span>
-                </button>
-              ) : null}
-
               <button
                 type="button"
                 className="btn btn--secondary btn--sm"
