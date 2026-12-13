@@ -1,78 +1,140 @@
-# Pauly Jr. Pictures | Production Call Sheet
+<div align="center">
 
-> Everything for your shoot day, in one place.
+# PAULY JR. PICTURES
+### Production Call Sheet
 
-A lightweight, client-side web application built for **Pauly Jr. Pictures** to create, organize, preview, print, and share daily film-production call sheets without requiring accounts or a backend server.
+**Everything for your shoot day, in one place.**
+
+[![Live Demo](https://img.shields.io/badge/Live_Demo-Vercel-191D24?style=for-the-badge&logo=vercel&logoColor=white)](https://paulyjr-production-call-sheet.vercel.app)
+[![React](https://img.shields.io/badge/React-19-191D24?style=for-the-badge&logo=react&logoColor=61DAFB)](https://react.dev/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-Strict-191D24?style=for-the-badge&logo=typescript&logoColor=3178C6)](https://www.typescriptlang.org/)
+[![Vite](https://img.shields.io/badge/Vite-8-191D24?style=for-the-badge&logo=vite&logoColor=646CFF)](https://vite.dev/)
+[![Vitest](https://img.shields.io/badge/Vitest-14_Passing-21865C?style=for-the-badge&logo=vitest&logoColor=white)](https://vitest.dev/)
+
+A fast, zero-backend web application for film-production teams to draft, organize, print, and share daily call sheets.
+
+[Open Live App](https://paulyjr-production-call-sheet.vercel.app) · [Features](#features) · [Architecture](#architecture) · [Getting Started](#getting-started)
+
+</div>
+
+---
 
 ## Overview
 
-A call sheet is a daily production document informing cast and crew of the shoot date, filming location, general call time, chronological scene schedule, and individual cast reporting times. This application provides:
+A call sheet is the daily production document that keeps cast and crew aligned on shoot date, filming location, general call time, chronological scene schedule, and individual cast reporting times.
 
-- **Editor Workspace**: Manage shoot details, scenes, and cast members alongside a live production document preview.
-- **Public Read-Only View**: Anyone opening a shared link sees a clean, print-ready production call sheet with all editing controls hidden.
+**Production Call Sheet** separates the workflow into two focused experiences:
 
-## Implemented Features
+1. **Editor Workspace** — A balanced `58% / 42%` desktop layout (and `EDIT | PREVIEW` switcher on mobile) where coordinators manage shoot details, scenes, and cast alongside a live document preview.
+2. **Public Read-Only View** — Opening a shared `#sheet=...` link renders a clean, print-ready production document with all editing controls hidden and zero sign-in required.
 
-- **Shoot Details**: Local calendar date picker (formatted without UTC timezone shifting), shoot location, and general call time with inline validation.
-- **Scene Schedule**: Add, edit, and delete scenes (stored with string scene numbers such as `01`, `02`, `03A`), with two-step delete confirmation and automatic chronological sorting (stable ordering when times match).
-- **Cast & Call Times**: Add, edit, and delete cast members and characters with automatic chronological sorting by individual call time (stable ordering when times match).
-- **Live Call Sheet Preview & Mobile Switcher**: Balanced 58/42 two-column desktop workspace with sticky preview, plus an `EDIT | PREVIEW` view switcher on tablet and mobile viewports.
-- **Automatic Local Persistence**: Drafts automatically save to browser `localStorage` (`paulyjr.call-sheet.v1`) with graceful handling for corrupted or unavailable storage.
-- **URL Hash Sharing**: Encodes the call sheet as UTF-8 JSON into URL-safe Base64 inside the `#sheet=` hash parameter—supporting Unicode characters (including Malayalam script) and never overwriting the viewer's local draft. Includes URL size checks, Clipboard API copying with selectable fallback, and invalid-link recovery.
-- **Print-Ready Layout**: Dedicated `@media print` styling hides editor controls and formats the call sheet as a clean, dark-on-white production document.
-- **Example & Draft Reset**: Starts blank on first visit, with optional **Load Example** and **Clear** actions.
+---
 
-## Technology Stack
+## Features
 
-- **React 19** + **TypeScript** + **Vite**
-- **CSS3** (CSS Variables, Grid, Flexbox, responsive media queries, `@media print`)
-- **Lucide React** for interface icons
-- **Browser `localStorage`** and **Web Encoding / URL APIs** (`TextEncoder`, `TextDecoder`, `URLSearchParams`, `btoa`, `atob`)
-- **Vitest** for unit tests
+| Area | What It Does |
+| :--- | :--- |
+| **Shoot Details** | Local calendar date picker (parsed without UTC day-shift bugs), filming location, and general call time with inline validation. |
+| **Scene Schedule** | Add, edit, and delete scenes with string scene numbers (`01`, `03A`, `12B`), two-step delete confirmation, and automatic chronological sorting. |
+| **Cast & Call Times** | Add, edit, and delete cast members and characters, automatically sorted by individual reporting time with stable tie-breaking. |
+| **Live Document Preview** | Real-time production sheet featuring a high-contrast `GENERAL CALL` callout, tabular-numeral schedules, and clean empty states. |
+| **Local Draft Persistence** | Auto-saves drafts to `localStorage` (`paulyjr.call-sheet.v1`) and degrades safely if storage is unavailable or corrupted. |
+| **Zero-Backend Sharing** | Encodes call sheets as UTF-8 JSON inside URL-safe Base64 (`#sheet=...`), supporting Unicode (including Malayalam) without touching the viewer's local draft. |
+| **Print-Ready Output** | Dedicated `@media print` stylesheet strips UI chrome and formats the call sheet as a crisp dark-on-white production document. |
+| **Quick Sample & Reset** | Starts blank on first visit, with optional **Load Example** and **Clear** (confirmation-guarded) actions. |
 
-## Installation & Development
+---
+
+## Architecture
+
+```mermaid
+flowchart LR
+    A[EditorWorkspace] -->|Auto-save| B[(localStorage\npaulyjr.call-sheet.v1)]
+    A -->|Share Call Sheet| C[TextEncoder + Base64URL\n#sheet=...]
+    C -->|Open Shared URL| D{parseShareHash}
+    D -->|Valid Schema| E[PublicCallSheetView\nRead-only + Print]
+    D -->|Corrupted / Incomplete| F[InvalidShareView\nReturn to Application]
+```
+
+### Technical Decisions
+
+- **Local Calendar Date Parsing**: Dates (`YYYY-MM-DD`) are parsed with `new Date(year, month - 1, day)` and validated against calendar rollovers instead of `new Date(isoString)`, preventing timezone-induced off-by-one day shifts.
+- **Immutable Derived Sorting**: `sortScenes` and `sortCast` derive new sorted arrays via `useMemo` using `HH:MM` minute offsets and original-index tie-breaking so equal times keep insertion order.
+- **Isolated Editor vs. Public State**: `useCallSheet` is mounted only inside `EditorWorkspace`, guaranteeing that opening a shared `#sheet=` link never overwrites the user's own `localStorage` draft.
+- **Unicode-Safe Hash Sharing**: `TextEncoder` / `TextDecoder('utf-8', { fatal: true })` handle non-ASCII scripts (such as Malayalam) reliably, while `buildShareUrl` enforces a `16,000`-character URL limit to prevent truncated links.
+
+---
+
+## Project Structure
+
+```text
+src/
+├── components/
+│   ├── CallSheet.tsx          # Production document (live preview, public view, print)
+│   ├── CastSection.tsx        # Cast & Call Times CRUD + inline delete confirmation
+│   ├── ConfirmDialog.tsx      # Accessible modal for clearing local draft
+│   ├── EmptyState.tsx         # Reusable empty state for editor & document tables
+│   ├── Header.tsx             # Pauly Jr. Pictures header (editor & public modes)
+│   ├── SceneSection.tsx       # Scene Schedule CRUD + inline delete confirmation
+│   ├── ShareDialog.tsx        # Shareable link modal with Clipboard API + fallback
+│   ├── ShootDetailsForm.tsx   # Shoot date, location, and general call inputs
+│   └── Toast.tsx              # Auto-dismissing status notifications
+├── hooks/
+│   └── useCallSheet.ts        # Draft state, CRUD actions, sorted selectors, persistence
+├── lib/
+│   ├── formatters.ts          # Local date formatting & 12-hour zero-padded times
+│   ├── share.ts               # UTF-8 Base64URL encode/decode & hash validation
+│   ├── sorting.ts             # Stable chronological sorting for scenes & cast
+│   ├── storage.ts             # localStorage load/save/clear & example generator
+│   └── validation.ts          # Input trimming, form validation, CallSheet guard
+├── types/
+│   └── index.ts               # Core TypeScript types
+├── App.tsx                    # Hash routing between editor, public, and error views
+├── main.tsx                   # React root entry
+└── styles.css                 # Editorial palette, responsive layout, @media print
+```
+
+---
+
+## Getting Started
+
+### Prerequisites
+
+- Node.js `18+` and `npm`
+
+### Install & Run Locally
 
 ```bash
 npm install
 npm run dev
 ```
 
-## Production Build
+### Build & Preview Production Bundle
 
 ```bash
 npm run build
-```
-
-You can preview the production bundle locally with:
-
-```bash
 npm run preview
 ```
 
-## Testing & Linting
+### Tests & Linting
 
-Run the Vitest unit test suite (covers chronological sorting, stable tie-breaking, UTF-8/Unicode URL sharing, invalid payload rejection, URL size limits, input validation, and local date/time formatting):
+Runs the Vitest suite (14 tests covering chronological sorting, stable tie-breaking, UTF-8/Malayalam URL sharing, invalid hash rejection, URL size limits, input validation, and local date/time formatting) and `oxlint`:
 
 ```bash
 npm test
-```
-
-Run linting:
-
-```bash
 npm run lint
 ```
 
-## Technical Decisions
-
-- **Why `localStorage`**: Call sheets are drafted by a single production coordinator on their device before distribution. `localStorage` provides instant, zero-setup draft persistence across browser refreshes without accounts or infrastructure.
-- **How chronological sorting works**: `sortScenes` and `sortCast` derive new sorted arrays from React state using `HH:MM` minute offsets and preserve original array indices when two entries share the exact same time.
-- **How shareable URLs work**: The `CallSheet` object is serialized to JSON, encoded to UTF-8 bytes via `TextEncoder`, converted to URL-safe Base64, and placed in the `#sheet=` hash fragment. Because the payload lives in the hash, it is never sent to a server and works across browsers and devices without a backend.
-- **Why a backend is unnecessary for this version**: Static frontend hosting on Vercel plus hash-encoded read-only links covers drafting, sharing, mobile viewing, and printing with zero server maintenance or authentication friction.
+---
 
 ## Limitations
 
-- Drafts saved to `localStorage` belong only to the browser and device where they were created.
-- Shared links embed the call sheet snapshot directly in the URL; anyone with the link can view it.
-- Editing a local draft after generating a link does not update previously shared links—a new link must be shared after changes.
-- Very large call sheets that exceed the safe URL length limit (`16,000` characters) cannot be shared via URL hash and should be printed or saved as a PDF instead.
+- **Device-local drafts**: Drafts stored in `localStorage` stay in the browser and device where they were created.
+- **Snapshot sharing**: Shared links embed the call sheet snapshot in the URL hash; anyone with the link can view it, and later edits to the local draft require generating a new link.
+- **URL size ceiling**: Very large call sheets exceeding `16,000` URL characters cannot be shared via URL hash and should be printed or saved as PDF instead.
+
+---
+
+<div align="center">
+<sub>Prepared with Pauly Jr. Pictures</sub>
+</div>
