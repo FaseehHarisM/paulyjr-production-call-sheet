@@ -79,7 +79,11 @@ export function ShootDetailsForm({
             <p id="shoot-date-preview" className="field__helper">
               {formattedDate}
             </p>
-          ) : null}
+          ) : (
+            <p className="field__helper field__helper--mobile-hint">
+              Tap to choose shoot date
+            </p>
+          )}
         </div>
 
         <div className="field">
@@ -119,7 +123,11 @@ export function ShootDetailsForm({
             <p id="general-call-preview" className="field__helper">
               {formattedCallTime}
             </p>
-          ) : null}
+          ) : (
+            <p className="field__helper field__helper--mobile-hint">
+              Tap to choose call time
+            </p>
+          )}
         </div>
 
         <div className="field field--full">
